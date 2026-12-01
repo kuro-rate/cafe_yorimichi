@@ -50,8 +50,13 @@
       line-height: 1.25;
     }
 
+    .tagline span {
+      display: inline-block;
+    }
+
     .tagline {
       margin: 12px 0 0;
+      text-wrap: balance;
       font-size: clamp(0.95rem, 2.5vw, 1.15rem);
       letter-spacing: 0.12em;
     }
@@ -59,6 +64,8 @@
     section {
       margin-top: 24px;
       padding: clamp(22px, 3vw, 30px) 20px;
+      border-radius: 10px;
+      background: rgb(170 146 120 / 30%);
     }
 
     section h2 {
@@ -75,10 +82,11 @@
       margin: 0;
     }
 
+
     .story-content {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 280px;
-      max-width: 700px;
+      max-width: 780px;
       margin: 0 0 0 clamp(12px, 4vw, 36px);
       gap: 48px;
       align-items: stretch;
@@ -110,7 +118,6 @@
 
     .menu-group {
       padding: 8px 0 0;
-      border-top: 1px solid #75634c;
     }
 
     .menu-group h3 {
@@ -201,7 +208,7 @@
       padding: 18px 20px;
       border: 1px solid #725f49;
       border-radius: 10px;
-      background: rgb(39 30 22 / 35%);
+      background: rgb(255 248 236 / 9%);
       box-shadow: 0 8px 20px rgb(0 0 0 / 18%);
     }
 
@@ -240,16 +247,43 @@
         letter-spacing: 0.14em;
       }
 
+      section {
+        padding-right: 8px;
+        padding-left: 8px;
+      }
+
       .story-content {
         grid-template-columns: 1fr;
+        margin-left: 0;
         gap: 24px;
       }
 
       .story-photo {
-        max-width: 320px;
+        max-width: 100%;
         height: auto;
-        max-height: 320px;
-        justify-self: center;
+        justify-self: stretch;
+      }
+
+      .menu-groups {
+        gap: 20px;
+      }
+
+      .menu-price {
+        text-align: left;
+      }
+
+      .business-info {
+        grid-template-columns: 1fr;
+        gap: 2px 0;
+        width: auto;
+      }
+
+      .business-info dd {
+        margin-bottom: 10px;
+      }
+
+      .contact-link {
+        overflow-wrap: anywhere;
       }
     }
   </style>
@@ -259,19 +293,19 @@
   <main>
     <header>
       <h1>よりみち</h1>
-      <p class="tagline">友達の家に遊びに来たような、家族みんなのくつろぎ時間。</p>
+      <p class="tagline"><span>友達の家に遊びに来たような、</span><span>家族みんなのくつろぎ時間。</span></p>
     </header>
-    <section>
-      <h2>よりみちで過ごす時間</h2>
+    <section aria-labelledby="story-heading">
+      <h2 id="story-heading">よりみちで過ごす時間</h2>
       <div class="story-content">
         <p>カフェが目指しているのは、「お友達の家に遊びに来たような、ホッとくつろげる空間」です。
           2017年のオープン以来、日常の中でリラックスできる時間と、香り豊かな本格コーヒーを大切にお届けしてきました。
           どうぞ肩の力を抜いて、ご自分の家のようにゆっくりしていってくださいね。皆様のご来店を心よりお待ちしております。</p>
-        <img class="story-photo" src="https://cdn.pakutaso.com/shared/img/thumb/ogasuta458A7801_TP_V.jpg" alt="カフェのイメージ写真" loading="lazy">
+        <img class="story-photo" src="https://cdn.pakutaso.com/shared/img/thumb/ogasuta458A7801_TP_V.jpg" alt="カフェ「よりみち」の店内の雰囲気を伝えるイメージ写真" loading="lazy">
       </div>
     </section>
-    <section>
-      <h2 class="menu-title">メニュー</h2>
+    <section aria-labelledby="menu-heading">
+      <h2 id="menu-heading" class="menu-title">メニュー</h2>
       <p class="menu-price">価格帯：1,000〜2,000円</p>
       <div class="menu-groups">
         <div class="menu-group">
@@ -299,8 +333,10 @@
             <li>デザート各種</li>
           </ul>
         </div>
-      </div><section>
-      <h2>お知らせ</h2>
+      </div>
+    </section>
+    <section aria-labelledby="news-heading">
+      <h2 id="news-heading">お知らせ</h2>
       <div class="news-list">
         <div cms-loop cms-content-type="news" cms-per-page="5">
           <article class="news-card">
@@ -310,14 +346,13 @@
         </div>
       </div>
     </section>
-    </section>
-    
-    <section>
-      <h2>アクセス案内</h2>
+
+    <section aria-labelledby="access-heading">
+      <h2 id="access-heading">アクセス案内</h2>
       <p>鹿児島県鹿児島市荒田1丁目16-7 イイテラス1001（10階）</p>
     </section>
-    <section>
-      <h2>営業時間・定休日</h2>
+    <section aria-labelledby="hours-heading">
+      <h2 id="hours-heading">営業時間・定休日</h2>
       <dl class="business-info">
         <dt>営業時間</dt>
         <dd>10:00〜18:00</dd>
@@ -325,8 +360,8 @@
         <dd>毎週火曜日</dd>
       </dl>
     </section>
-    <section>
-      <h2>お問い合わせ</h2>
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">お問い合わせ</h2>
       <p><a class="contact-link" href="mailto:mantaroh@mantaroh.org">mantaroh@mantaroh.org</a> にメールでお問い合わせください。</p>
     </section>
   </main>
