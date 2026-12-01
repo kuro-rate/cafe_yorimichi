@@ -186,6 +186,43 @@
       text-underline-offset: 0.2em;
     }
 
+    .news-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    /* cms-loop のラッパー要素がレイアウトに影響しないようにし、カードを直接グリッドアイテムにする */
+    .news-list [cms-loop] {
+      display: contents;
+    }
+
+    .news-card {
+      padding: 18px 20px;
+      border: 1px solid #725f49;
+      border-radius: 10px;
+      background: rgb(39 30 22 / 35%);
+      box-shadow: 0 8px 20px rgb(0 0 0 / 18%);
+    }
+
+    .news-title {
+      margin: 0 0 6px;
+      color: #f7e9d1;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+    }
+
+    .news-description {
+      white-space: pre-line;
+    }
+
+    @media (min-width: 641px) {
+      .news-list {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding-right: 14px;
@@ -216,6 +253,7 @@
       }
     }
   </style>
+  <script src="https://static.spearly.com/js/cms.js" defer></script><script>window.addEventListener('DOMContentLoaded',()=>{const t=document.querySelectorAll(':not(:defined)');for(const e of t) {e.style.visibility="hidden";}; window.spearly.config.AUTH_KEY="S4WejGOvm5S6Q5JjWgnUzT84UyTjHCWNHmMMyEVBlYA"},{once:true})</script>
 </head>
 <body>
   <main>
@@ -261,8 +299,19 @@
             <li>デザート各種</li>
           </ul>
         </div>
+      </div><section>
+      <h2>お知らせ</h2>
+      <div class="news-list">
+        <div cms-loop cms-content-type="news" cms-per-page="5">
+          <article class="news-card">
+            <h3 class="news-title">{%= news_title %}</h3>
+            <p class="news-description">{%= news_description %}</p>
+          </article>
+        </div>
       </div>
     </section>
+    </section>
+    
     <section>
       <h2>アクセス案内</h2>
       <p>鹿児島県鹿児島市荒田1丁目16-7 イイテラス1001（10階）</p>
