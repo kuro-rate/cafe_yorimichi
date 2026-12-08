@@ -196,6 +196,7 @@
     .news-list {
       display: grid;
       grid-template-columns: 1fr;
+      grid-auto-rows: 1fr;
       gap: 20px;
     }
 
@@ -205,6 +206,10 @@
     }
 
     .news-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 160px;
       padding: 18px 20px;
       border: 1px solid #725f49;
       border-radius: 10px;
